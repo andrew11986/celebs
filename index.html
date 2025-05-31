@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вікторина Знаменитостей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Головний екран -->
+        <div id="home-screen" class="screen active">
+            <div class="card home-card">
+                <h1 class="game-title">🇺🇦 Вікторина Знаменитостей</h1>
+                <p class="game-description">Вгадай знаменитостей за їх зображеннями!</p>
+                <div class="game-rules">
+                    <h3>Правила гри:</h3>
+                    <ul>
+                        <li>📸 Подивіться на фото знаменитості</li>
+                        <li>🤔 Оберіть правильну відповідь з 4 варіантів</li>
+                        <li>🎯 Відповідайте на всі 10 питань правильно</li>
+                        <li>❌ При помилці гра починається заново</li>
+                        <li>🏆 Переможіть, відповівши на всі питання!</li>
+                    </ul>
+                </div>
+                <button class="btn btn--primary btn--lg btn--full-width" id="start-game-btn">
+                    Почати гру
+                </button>
+            </div>
+        </div>
+
+        <!-- Ігровий екран -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="question-counter">
+                    Питання <span id="current-question">1</span> з 10
+                </div>
+            </div>
+
+            <div class="card game-card">
+                <div class="celebrity-image-container">
+                    <img id="celebrity-image" src="" alt="Знаменитість" class="celebrity-image">
+                </div>
+                
+                <div class="question-text">
+                    Хто зображений на фотографії?
+                </div>
+
+                <div class="options-container">
+                    <button class="option-btn" data-index="0"></button>
+                    <button class="option-btn" data-index="1"></button>
+                    <button class="option-btn" data-index="2"></button>
+                    <button class="option-btn" data-index="3"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Екран перемоги -->
+        <div id="victory-screen" class="screen">
+            <div class="card victory-card">
+                <div class="victory-icon">🏆</div>
+                <h2 class="victory-title">Вітаємо!</h2>
+                <p class="victory-message">
+                    Ви правильно відповіли на всі 10 питань!<br>
+                    Ви справжній знавець знаменитостей! 🌟
+                </p>
+                <button class="btn btn--primary btn--lg btn--full-width" id="play-again-victory-btn">
+                    Грати знову
+                </button>
+            </div>
+        </div>
+
+        <!-- Екран поразки -->
+        <div id="defeat-screen" class="screen">
+            <div class="card defeat-card">
+                <div class="defeat-icon">😔</div>
+                <h2 class="defeat-title">Невдача!</h2>
+                <p class="defeat-message">
+                    Правильна відповідь: <strong id="correct-answer"></strong><br>
+                    Спробуйте ще раз! 💪
+                </p>
+                <button class="btn btn--primary btn--lg btn--full-width" id="play-again-defeat-btn">
+                    Спробувати знову
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
